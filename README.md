@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover.png" alt="Table of polarisation states sent by Alice, the basis chosen by Bob and the key bits that are kept" width="100%" />
+  <img src="assets/cover.png" alt="Cover: an optical bench with a beam splitter, two detectors and a key" width="100%" />
 </p>
 
 # Quantum-Cryptography-protocols
