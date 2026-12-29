@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover.png" alt="Cover: an optical bench with a beam splitter, two detectors and a key" width="100%" />
+</p>
+
 # Quantum-Cryptography-protocols
 
 This repository is dedicated to provide code and results concerning the experimental implementation of Quantum Cryptography protocols. In particular, data and software are based on the course "Quantum Cryptography and security" held in the AY 2021/2022 at the University of Padova.
@@ -21,13 +25,13 @@ Here we present the workflow to get the results and process data:
 * Run `cleandata.py` multiple times, passing as argument the path to file in the `/coincidences` folder. This code generates the folder `cleaned_data`, where we store events that are coincident within a given window, the default value is 3ns;
 2. Trusted QRNG: we use the measurements of a mixed and a pure D state on H/V basis to estimate the classical min-entropy.
 Run `trusted.py`. This code generates the files in the `results` folder with the computed probabilities, min-entropy and guessing probability. All quantities are presented with their propagated error
-3. Source-DI QRNG with uncertainty principle: we use the measurements of a mixed and a pure D state on D/A basis and measurements of a L state on D/A, L/R basis to estimate a bound for the classical min-entropy. Run `uncertainty.py` to generate results;
-4. Source-DI QRNG with full tomography: we use the measurements L state on all the basis, to estimate a bound for the classical min-entropy. Run `uncertainty.py` to generate results and reconstruct the density matrix of the state;
+3. Source-DI QRNG with uncertainty principle: we use the measurements of a mixed and a pure D state on D/A basis and measurements of a L state on D/A, L/R basis to estimate a bound for the classical min-entropy. Run `SDI_uncertainty.py` to generate results;
+4. Source-DI QRNG with full tomography: we use the measurements of the L state on all the bases, to estimate a bound for the classical min-entropy. Run `SDI_tomography.py` to generate results and reconstruct the density matrix of the state;
 5. Security parameter from the leftover hashing lemma: given the results of the previous steps we compute how the security parameter changes as a function of the block length for fixed values of min-entropy. Run `security.py` to generate results.
 
 See [the report](https://github.com/nicolezattarin/Quantum-Cryptography-protocols/blob/main/QRNG/report.pdf) for a complete discussion of both theoretical background and results.
 
-***References:***
+### References
 
 [1] M. Fiorentino, C. Santori, S. M. Spillane, R. G. Beausoleil, and W. J. Munro. Secure self-calibrating quantum random-bit generator. Phys. Rev. A, 75:032334, Mar 2007. doi: 10.1103/PhysRevA.75.032334. URL https://link.aps.org/doi/10.1103/PhysRevA.75.032334.
 
@@ -38,9 +42,9 @@ See [the report](https://github.com/nicolezattarin/Quantum-Cryptography-protocol
 [4] Marco Tomamichel, Christian Schaffner, Adam Smith, and Renato Renner. Leftover hashing against quantum side information. IEEE Transactions on Information Theory, 57(8):5524–5535, Aug 2011. ISSN 1557-9654. doi: 10.1109/tit.2011.2158473. URL http://dx.doi.org/10.1109/TIT.2011. 2158473.
 
 ## Quantum Key Distribution (QKD)
-Quantum Key Distribution (QKD) is an approach for sharing symmetrical keys between distant users, usually referred as Alice and Bob, in an information-theoretically secure way. The implementation is based on establishing an optical link between Alice and Bob: the first prepares a state that is then sent to the receiver, who performs a measurement.
+Quantum Key Distribution (QKD) is an approach for sharing symmetric keys between distant users, usually referred as Alice and Bob, in an information-theoretically secure way. The implementation is based on establishing an optical link between Alice and Bob: the first prepares a state that is then sent to the receiver, who performs a measurement.
 
-QKD folder contains code to analyse data from a laboratory session in which we discussed the implementation the 3-state 1decoy QKD protocol proposed in [3]. Indeed the well known BB84 [1] was originally meant to work with true single-photons. Nevertheless, from a practical point of view, deterministic single-photon sources are still not available. Therefore, nowadays applications employ weak coherent laser pulses.
+QKD folder contains code to analyse data from a laboratory session in which we discussed the implementation of the 3-state 1-decoy QKD protocol proposed in [3]. Indeed, the well-known BB84 [1] was originally meant to work with true single-photons. Nevertheless, from a practical point of view, deterministic single-photon sources are still not available. Therefore, nowadays applications employ weak coherent laser pulses.
 
 Our analysis provides a way to compute a bound on the security key rate, security key length and quantum bit error rate (QBER), as proposed in [3].
 
@@ -59,19 +63,19 @@ In particular:
     This code saves the decoded keys in a .csv file with the corresponding block length.
   	Thus, such code should work with this specific kind of files, anyway it can be adapted to different situations;
   	
-2. `basis_reconciliation.py`: reads files generated by `decoding.py` and generates a csv file with the occurrences of errors and observations of both the decoys in both the basis and the corresponding time necessary to build the key;
+2. `basis_reconciliation.py`: reads files generated by `decoding.py` and generates a csv file with the occurrences of errors and observations of both the decoys in both bases and the corresponding time necessary to build the key;
 3. `security_bounds.py`: Computes QBER and SKR with the respective error propagation as it is proposed in [3] and [4]; 
 
 Finally `parameters.py` contains all the parameters that it is necessary to fix for the apparatus.
 
 
-***References***
+### References
 
 [1] C. H. Bennett and G. Brassard. Proceedings of the IEEE International Conference on Computers, Systems and Signal Processing, Bangalore, page 175–179, 1984.
 
 [2] B. Huttner, N. Imoto, N. Gisin, and T. Mor. Quantum cryptography with coherent states. Phys. Rev. A, 51:1863–1869, Mar 1995. doi: 10.1103/PhysRevA.51.1863. URL https://link.aps.org/ doi/10.1103/PhysRevA.51.1863.
 
-[3] Davide Rusca, Alberto Boaron, Fadri Gru ̈nenfelder, Anthony Martin, and Hugo Zbinden. Finite- key analysis for the 1-decoy state qkd protocol. Applied Physics Letters, 112(17):171104, 2018. doi: 10.1063/1.5023340. URL https://doi.org/10.1063/1.5023340.
+[3] Davide Rusca, Alberto Boaron, Fadri Grünenfelder, Anthony Martin, and Hugo Zbinden. Finite- key analysis for the 1-decoy state qkd protocol. Applied Physics Letters, 112(17):171104, 2018. doi: 10.1063/1.5023340. URL https://doi.org/10.1063/1.5023340.
 
 [4] Charles Ci Wen Lim, Marcos Curty, Nino Walenta, Feihu Xu, and Hugo Zbinden. Concise security bounds for practical decoy-state quantum key distribution. Phys. Rev. A, 89:022307, Feb 2014. doi: 10.1103/PhysRevA.89.022307. URL https://link.aps.org/doi/10.1103/PhysRevA.89.022307.
 
